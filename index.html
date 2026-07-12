@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dev Kumar | Software Development Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio for Dev Kumar, a Software Development Engineer building distributed cloud control planes, scheduling systems, and high-availability platform infrastructure."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/control-plane-cloud-hero.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="agent-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Dev Kumar home">
+        <span class="brand-mark">DK</span>
+        <span class="brand-text">Dev Kumar</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#systems">Systems</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">Software Development Engineer / Distributed Systems / Cloud</p>
+          <h1>Control planes that place work with purpose.</h1>
+          <p class="hero-lede">
+            I build cloud infrastructure where scheduling, quota management, placement,
+            state stores, observability, and incident response meet multi-site production traffic.
+          </p>
+          <div class="dynamic-line" aria-live="polite">
+            <span class="dynamic-label">Current focus</span>
+            <span id="typewriter" class="typewriter"></span>
+          </div>
+          <div class="hero-actions" aria-label="Profile links">
+            <a class="button primary" href="mailto:devkumar.dklv@gmail.com">Email Dev</a>
+            <a class="button ghost" href="https://github.com/devthedevil" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="button ghost" href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">LeetCode</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Distributed cloud control plane visual">
+          <img src="assets/control-plane-cloud-hero.png" alt="Dark visual of a distributed cloud control plane with scheduler core, quota blocks, placement maps, state stores, telemetry, and multi-site worker clusters" />
+          <div class="visual-overlay">
+            <div class="pulse-chip chip-one">Scheduler core</div>
+            <div class="pulse-chip chip-two">Failure domains</div>
+            <div class="pulse-chip chip-three">SLO telemetry</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Impact metrics">
+        <article>
+          <span class="metric-number" data-count="99">99</span><span class="metric-unit">.99%</span>
+          <p>availability sustained for critical platform services</p>
+        </article>
+        <article>
+          <span class="metric-number" data-count="50">50</span><span class="metric-unit">%</span>
+          <p>faster platform provisioning across failure domains</p>
+        </article>
+        <article>
+          <span class="metric-number" data-count="40">40</span><span class="metric-unit">%</span>
+          <p>better resource utilization from event-driven scheduling</p>
+        </article>
+        <article>
+          <span class="metric-number" data-count="35">35</span><span class="metric-unit">%</span>
+          <p>async job throughput gain from worker-pool tuning</p>
+        </article>
+      </section>
+
+      <section id="systems" class="section-band systems-section reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Control-plane model</p>
+          <h2>Placement, state, and telemetry are one loop.</h2>
+          <p>
+            Durable cloud systems keep scheduling decisions close to observable reality: capacity,
+            quotas, state health, failure domains, rollout safety, and customer-facing latency.
+          </p>
+        </div>
+
+        <div class="architecture-layout">
+          <div class="architecture-diagram" aria-label="Distributed cloud control plane reliability loop diagram">
+            <svg viewBox="0 0 960 520" role="img" aria-labelledby="diagram-title diagram-desc">
+              <title id="diagram-title">Distributed cloud control plane reliability loop</title>
+              <desc id="diagram-desc">
+                Cloud requests pass through APIs into scheduling and quota decisions, persist in
+                state stores, place work across failure domains, and feed telemetry back into
+                capacity and rollout controls.
+              </desc>
+              <defs>
+                <linearGradient id="nodeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#58f3df" />
+                  <stop offset="52%" stop-color="#9b7cff" />
+                  <stop offset="100%" stop-color="#ffb55e" />
+                </linearGradient>
+                <filter id="softGlow">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path class="diagram-path path-a" d="M125 135 C260 55, 335 105, 420 170 S585 260, 705 140" />
+              <path class="diagram-path path-b" d="M125 380 C260 470, 340 415, 430 350 S585 235, 705 360" />
+              <path class="diagram-path path-c" d="M485 260 C555 165, 660 170, 785 245" />
+              <path class="diagram-path path-d" d="M485 260 C575 330, 670 330, 785 245" />
+              <g class="diagram-node" transform="translate(56 90)">
+                <rect width="160" height="90" rx="8" />
+                <text x="80" y="36">Ingress APIs</text>
+                <text x="80" y="62">auth, quotas</text>
+              </g>
+              <g class="diagram-node" transform="translate(300 92)">
+                <rect width="170" height="96" rx="8" />
+                <text x="85" y="35">Scheduler</text>
+                <text x="85" y="61">fair share, placement</text>
+              </g>
+              <g class="diagram-node core" transform="translate(394 220)">
+                <rect width="190" height="105" rx="8" />
+                <text x="95" y="39">Control plane</text>
+                <text x="95" y="66">Java, Go, Python</text>
+              </g>
+              <g class="diagram-node" transform="translate(655 92)">
+                <rect width="170" height="96" rx="8" />
+                <text x="85" y="35">Data plane</text>
+                <text x="85" y="61">workers, hosts</text>
+              </g>
+              <g class="diagram-node" transform="translate(70 330)">
+                <rect width="170" height="96" rx="8" />
+                <text x="85" y="35">State stores</text>
+                <text x="85" y="61">Postgres, etcd</text>
+              </g>
+              <g class="diagram-node" transform="translate(625 318)">
+                <rect width="190" height="96" rx="8" />
+                <text x="95" y="35">Rollout path</text>
+                <text x="95" y="61">canary, rollback</text>
+              </g>
+              <g class="diagram-node output" transform="translate(756 201)">
+                <rect width="160" height="96" rx="8" />
+                <text x="80" y="35">Livesite loop</text>
+                <text x="80" y="61">SLO, RCA</text>
+              </g>
+              <g class="audit-ring">
+                <circle cx="485" cy="263" r="180" />
+                <text x="485" y="64">failure domains + quotas + target diffusion</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="systems-list">
+            <article class="system-tile">
+              <span>01</span>
+              <h3>Make placement explainable</h3>
+              <p>Scheduling, quotas, fair-share, and host placement stay visible enough to reason about during incidents.</p>
+            </article>
+            <article class="system-tile">
+              <span>02</span>
+              <h3>Keep state highly available</h3>
+              <p>PostgreSQL, etcd, ZooKeeper, Redis, and durable queues shape the recovery model before traffic arrives.</p>
+            </article>
+            <article class="system-tile">
+              <span>03</span>
+              <h3>Bound every failure domain</h3>
+              <p>Multi-site topology, wide-area links, SLOs, rollout gates, and on-call runbooks keep blast radius contained.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band craft-section reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Working style</p>
+          <h2>I like systems that reveal their truth under load.</h2>
+          <p>
+            The work that keeps me engaged is the moment a placement decision, quota edge case,
+            state-store hiccup, or noisy alert becomes a clearer design. That is where distributed
+            systems move from theory into craft.
+          </p>
+        </div>
+        <div class="craft-grid">
+          <div class="craft-item">
+            <strong>Build with production in mind</strong>
+            <span>Load tests, profiling, failure injection, and capacity drills shape the implementation before launch.</span>
+          </div>
+          <div class="craft-item">
+            <strong>Design for operators</strong>
+            <span>Dashboards, alerts, runbooks, and structured RCA make complex systems understandable at 3 a.m.</span>
+          </div>
+          <div class="craft-item">
+            <strong>Improve the team mechanism</strong>
+            <span>Design reviews, code standards, and mentoring turn hard distributed-systems lessons into repeatable practice.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section-band reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Experience</p>
+          <h2>Control-plane services, distributed systems, cloud infrastructure, and livesite reliability.</h2>
+        </div>
+        <div id="experience-list" class="experience-list"></div>
+      </section>
+
+      <section id="projects" class="section-band reveal">
+        <div class="section-heading projects-heading">
+          <div>
+            <p class="eyebrow">Projects</p>
+            <h2>Projects that show distributed-systems depth, low-latency engineering, automation, and cloud range.</h2>
+          </div>
+          <div class="filter-bar" aria-label="Project filters">
+            <button class="filter-button active" data-filter="all" type="button">All</button>
+            <button class="filter-button" data-filter="infra" type="button">Infra</button>
+            <button class="filter-button" data-filter="agents" type="button">Agents</button>
+            <button class="filter-button" data-filter="systems" type="button">Systems</button>
+            <button class="filter-button" data-filter="data" type="button">Data</button>
+          </div>
+        </div>
+        <div id="project-grid" class="project-grid"></div>
+      </section>
+
+      <section id="contact" class="section-band contact-section reveal">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2>Ready to build cloud infrastructure that holds up under real load.</h2>
+          <p>
+            I am interested in systems where architecture, scheduling, state, observability,
+            security, and incident learning all reinforce each other.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:devkumar.dklv@gmail.com">devkumar.dklv@gmail.com</a>
+          <a href="tel:+13125328223">+1-312-532-8223</a>
+          <a href="https://github.com/devthedevil" target="_blank" rel="noreferrer">github.com/devthedevil</a>
+          <a href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">leetcode.com/u/dev_kumar_dklv</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
